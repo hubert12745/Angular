@@ -1,0 +1,8 @@
+<div class="random">
+  <div>Max: {{ max }}</div>
+  <button (click)="generate()">Losuj</button>
+
+  <div *ngIf="value !== null" [ngStyle]="{ color: isLow() ? 'green' : 'red' }">
+    Wylosowano: {{ value }} — {{ isLow() ? '<= 0.5 * max' : '> 0.5 * max' }}
+  </div>
+</div>

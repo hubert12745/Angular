@@ -1,0 +1,11 @@
+
+<div class="list">
+  <input [(ngModel)]="newItem" placeholder="Nowy element" />
+  <button (click)="add()">Dodaj</button>
+
+  <ul>
+    <li *ngFor="let it of items; let i = index">
+      {{ it }} <a href="#" (click)="remove(i); $event.preventDefault()">usuń</a>
+    </li>
+  </ul>
+</div>
