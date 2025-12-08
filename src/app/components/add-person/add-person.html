@@ -1,0 +1,30 @@
+<form (ngSubmit)="save()">
+  <div>
+    <label>Imię</label>
+    <input name="firstName" [(ngModel)]="person.firstName" />
+  </div>
+  <div>
+    <label>Nazwisko</label>
+    <input name="familyName" [(ngModel)]="person.familyName" />
+  </div>
+  <div>
+    <label>Wiek</label>
+    <input type="number" name="age" [(ngModel)]="person.age" />
+  </div>
+
+  <h4>Adres</h4>
+  <div>
+    <label>Miasto</label>
+    <input name="city" [(ngModel)]="person.address.city" />
+  </div>
+  <div>
+    <label>Ulica</label>
+    <input name="street" [(ngModel)]="person.address.street" />
+  </div>
+  <div>
+    <label>Kod pocztowy</label>
+    <input name="postCode" [(ngModel)]="person.address.postCode" />
+  </div>
+
+  <button type="submit">Zapisz</button>
+</form>
