@@ -1,31 +1,34 @@
+// TypeScript
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Person } from '../models/person';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PersonService {
-  private readonly STORAGE_KEY = 'persons';
+  private readonly API_URL = 'http://localhost:8080/api/persons';
 
-  getAll(): Person[] {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
+  constructor(private http: HttpClient) {}
+
+  getAll(): Observable<Person[]> {
+    return this.http.get<Person[]>(this.API_URL);
   }
 
-  getByIndex(index: number): Person | null {
-    const persons = this.getAll();
-    return persons[index] ?? null;
+  getById(id: number): Observable<Person> {
+    return this.http.get<Person>(`${this.API_URL}/${id}`);
   }
 
-  add(person: Person): void {
-    const persons = this.getAll();
-    persons.push(person);
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(persons));
+  add(person: Person): Observable<Person> {
+    return this.http.post<Person>(this.API_URL, person);
   }
 
-  delete(index: number): void {
-    const persons = this.getAll();
-    persons.splice(index, 1);
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(persons));
+  update(id: number, person: Person): Observable<Person> {
+    return this.http.put<Person>(`${this.API_URL}/${id}`, person);
+  }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.API_URL}/${id}`);
   }
 }

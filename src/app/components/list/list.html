@@ -1,10 +1,10 @@
 <button routerLink="/add">Dodaj osobę</button>
 
 <ul>
-  @for (p of persons; track $index; let i = $index) {
+  @for (p of persons; track p.id) {
     <li>
-      <a [routerLink]="['/details', i]" style="cursor:pointer">{{ p.firstName }} {{ p.familyName }}</a>
-      <button (click)="delete(i)">Usuń</button>
+      <a [routerLink]="['/details', p.id]" style="cursor:pointer">{{ p.firstName }} {{ p.lastName }}</a>
+      <button (click)="onDelete(p)">Usuń</button>
     </li>
   }
 </ul>

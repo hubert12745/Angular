@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { PersonService } from '../../services/person.service';
 import { Person } from '../../models/person';
 
@@ -9,28 +9,30 @@ import { Person } from '../../models/person';
   imports: [RouterLink],
   templateUrl: './list.html'
 })
-export class List implements OnInit {
+export class PersonListComponent implements OnInit {
   persons: Person[] = [];
+  error?: string;
 
-  constructor(
-    private service: PersonService,
-    private router: Router
-  ) {}
+  constructor(private personService: PersonService) {}
 
   ngOnInit(): void {
-    this.persons = this.service.getAll();
+    this.loadPersons();
   }
 
-  add(): void {
-    this.router.navigate(['/add']);
+  loadPersons(): void {
+    this.personService.getAll().subscribe({
+      next: persons => (this.persons = persons),
+      error: err => (this.error = 'Błąd ładowania danych: ' + err.status)
+    });
   }
 
-  goToDetails(index: number): void {
-    this.router.navigate(['/details', index]);
-  }
-
-  delete(index: number): void {
-    this.service.delete(index);
-    this.persons = this.service.getAll();
+  onDelete(person: Person): void {
+    if (!person.id) {
+      return;
+    }
+    this.personService.delete(person.id).subscribe({
+      next: () => this.loadPersons(),
+      error: err => (this.error = 'Błąd usuwania: ' + err.status)
+    });
   }
 }

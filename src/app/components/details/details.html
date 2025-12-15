@@ -1,11 +1,9 @@
-@if (person) {
+@if (error) {
+  <p class="error">{{ error }}</p>
+} @else if (person) {
   <div class="person-details">
-    <h2>{{ person.firstName }} {{ person.familyName }}</h2>
+    <h2>{{ person.firstName }} {{ person.lastName }}</h2>
     <p><strong>Wiek:</strong> {{ person.age }}</p>
-    <h3>Adres</h3>
-    <p><strong>Miasto:</strong> {{ person.address?.city }}</p>
-    <p><strong>Ulica:</strong> {{ person.address?.street }}</p>
-    <p><strong>Kod pocztowy:</strong> {{ person.address?.postCode }}</p>
   </div>
 } @else {
   <p>Nie znaleziono osoby o podanym identyfikatorze.</p>

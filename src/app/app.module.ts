@@ -4,10 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { AppComponent } from './app';
 import { AppRoutingModule } from './app-routing.module';
 
-import { List } from './components/list/list';
+import { PersonListComponent } from './components/list/list';
 import { Details } from './components/details/details';
 import { AddPerson } from './components/add-person/add-person';
 import { NotFoundComponent } from './components/not-found/not-found';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { NotFoundComponent } from './components/not-found/not-found';
     BrowserModule,
     FormsModule,
     AppRoutingModule,
-    List,
+    HttpClientModule,
+    PersonListComponent,
     Details,
     AddPerson,
     NotFoundComponent
