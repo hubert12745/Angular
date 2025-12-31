@@ -1,0 +1,38 @@
+/* AddPerson custom styles for screenshot 3 */
+.full-width { width: 100%; }
+
+mat-card {
+  background-color: #fffdf6; /* jaśniejsze tło karty */
+  border-radius: 14px;       /* zaokrąglone rogi */
+  padding: 18px;
+}
+
+/* Styl inputów w mat-form-field */
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  border-color: #2a6df6; /* inny kolor obramowania */
+}
+.mat-input-element {
+  background-color: #f3f7ff; /* lekkie tło pola */
+  font-size: 15px;           /* większy font */
+  padding: 8px 6px;
+  border-radius: 8px;
+}
+
+/* Checkbox wygląd - zmiana skali i koloru tła zaznaczenia */
+.mat-checkbox .mat-checkbox-frame {
+  border-radius: 4px;        /* 1 */
+  transform: scale(1.05);    /* 2 - delikatnie większe pole */
+}
+.mat-checkbox.mat-accent .mat-checkbox-background {
+  background-color: #ff4081 !important; /* mocny akcent przy zaznaczeniu */
+}
+
+/* Przycisk */
+button[mat-raised-button] {
+  border-radius: 20px;                /* 1 */
+  padding: 12px 26px;                 /* 2 */
+  box-shadow: 0 8px 20px rgba(45, 100, 255, 0.12);
+  text-transform: none;
+}
+
+.actions { margin-top: 18px; }

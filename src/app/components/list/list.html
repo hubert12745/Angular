@@ -1,14 +1,20 @@
-<button routerLink="/add">Dodaj osobę</button>
+<mat-toolbar color="primary">
+  <span>Lista osób</span>
+  <span class="spacer"></span>
+  <button mat-icon-button color="accent" routerLink="/add" aria-label="Dodaj">
+    <mat-icon>person_add</mat-icon>
+  </button>
+</mat-toolbar>
 
-<ul>
-  @for (p of persons; track $index; let i = $index) {
-    <li>
-      <a [routerLink]="['/details', i]" style="cursor:pointer">{{ p.firstName }} {{ p.familyName }}</a>
-      <button (click)="delete(i)">Usuń</button>
-    </li>
-  }
-</ul>
+<mat-card>
+  <mat-list *ngIf="persons.length > 0">
+    <mat-list-item *ngFor="let p of persons; index as i">
+      <div mat-line>
+        <a [routerLink]="['/details', i]">{{ p.firstName }} {{ p.familyName }}</a>
+      </div>
+      <button mat-button color="warn" (click)="delete(i)">Usuń</button>
+    </mat-list-item>
+  </mat-list>
 
-@if (persons.length === 0) {
-  <p>Brak osób na liście.</p>
-}
+  <p *ngIf="persons.length === 0">Brak osób na liście.</p>
+</mat-card>

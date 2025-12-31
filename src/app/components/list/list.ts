@@ -2,12 +2,19 @@ import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { PersonService } from '../../services/person.service';
 import { Person } from '../../models/person';
+import { CommonModule } from '@angular/common';
+import { MatListModule } from '@angular/material/list';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+import { MatToolbarModule } from '@angular/material/toolbar';
 
 @Component({
   selector: 'app-list',
   standalone: true,
-  imports: [RouterLink],
-  templateUrl: './list.html'
+  imports: [CommonModule, RouterLink, MatListModule, MatButtonModule, MatIconModule, MatCardModule, MatToolbarModule],
+  templateUrl: './list.html',
+  styleUrls: ['./list.css']
 })
 export class List implements OnInit {
   persons: Person[] = [];
