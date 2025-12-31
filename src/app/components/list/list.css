@@ -1,13 +1,12 @@
-/* List custom styles for screenshot 3 */
 mat-toolbar {
-  height: 70px;                         /* 1 - większa wysokość */
-  box-shadow: 0 6px 18px rgba(0,0,0,0.12); /* 2 - mocniejszy cień */
+  height: 70px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
 }
 
 mat-card {
   margin: 18px;
   padding: 12px;
-  background-color: #f7fbff; /* delikatne tło */
+  background-color: #f7fbff;
   border-radius: 12px;
 }
 

@@ -26,7 +26,6 @@ import { NotFoundComponent } from './components/not-found/not-found';
     BrowserAnimationsModule,
     FormsModule,
     AppRoutingModule,
-    // Angular Material modules
     MatButtonModule,
     MatInputModule,
     MatFormFieldModule,
@@ -34,7 +33,6 @@ import { NotFoundComponent } from './components/not-found/not-found';
     MatToolbarModule,
     MatCardModule,
     MatIconModule,
-    // Standalone components
     List,
     Details,
     AddPerson,
